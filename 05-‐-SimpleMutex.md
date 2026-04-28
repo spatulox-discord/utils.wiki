@@ -1,6 +1,6 @@
 ## Simple Mutex
 
-`SimpleMutex` is a lightweight, in‑memory mutex implementation for protecting critical sections in your bot. It ensures that only one async operation can “own” the mutex at a time, with others waiting in a queue.
+`SimpleMutex` is a lightweight, in‑memory mutex implementation for protecting critical sections. It ensures that only one async operation can “own” the mutex at a time, with others waiting in a queue.
 
 <br>
 
