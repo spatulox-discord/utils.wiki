@@ -1,8 +1,6 @@
 ## Log
 
-`Log` is a simple, centralized logging helper for your bot. It wraps Node’s `console` methods with a consistent timestamped prefix and a few helper methods for structured output.<br>
-This is the class used for the Bot.log.xxx().<br>
-This class **doesn't** send message to discord
+`Log` is a simple, centralized logging helper. It wraps Node’s `console` methods with a consistent timestamped prefix and a few helper methods for structured output.<br>
 
 <br>
 
