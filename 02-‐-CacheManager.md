@@ -2,6 +2,15 @@
 
 `CacheManager` is a filesystem‑based persistence helper, using a `.utilscache` directory to store simple JSON files per “cache ID”. It’s a lightweight way to keep data across restarts without a full database.
 
+You can overwrite the basic folder of the cache by defining the `CACHE_FOLDER`
+
+<details>
+<summary> Note for version < 0.2.0 </summary>
+
+ `CACHE_FOLDER` doesn't exist, you can't overwrite the default folder (which is where the code is lauched)
+
+</details>
+
 <br>
 
 ### Core behavior
