@@ -18,12 +18,40 @@ You can overwrite the basic folder of the cache by defining the `CACHE_FOLDER`
 - Stores each cache as a separate `.json` file under `./.utilscache/<clean_cache_id>.json`.  
 - Uses `FileManager` under the hood to read/write JSON and manage the cache directory.  
 - Accepts any JSON‑serializable data and returns `false` on error instead of throwing.  
+- Encrypts the caches at rest when `CACHE_ENCRYPTION_KEY` is defined (see below).  
 
 <br>
 
 ### Directory & file naming
 
 - The base directory is `./.<utilscache>` by default.  
+
+<br>
+
+### Encryption at rest
+
+Define `CACHE_ENCRYPTION_KEY` (32 bytes, base64 encoded) to encrypt every cache with AES‑256‑GCM. Generate a key with:
+
+```bash
+openssl rand -base64 32
+```
+
+- Without the variable, caches are stored as plain JSON.  
+- The methods below don't change: data is encrypted on write and decrypted on read.  
+- An existing plain cache is encrypted the first time it is read or written with a key.  
+- If the key is missing, invalid or wrong, reading an encrypted cache returns `false`, and the file is never overwritten: writes return `false` too.  
+- An invalid key never falls back to plain JSON.  
+- `deleteCache()` and `clearAllCaches()` don't need the key: they still delete encrypted caches.  
+- Only `CacheManager` encrypts: files written directly with `FileManager` stay in plain JSON.  
+
+**Losing the key means losing the caches.** Keep a copy outside of the host, and never commit it.
+
+<details>
+<summary> Note for version < 0.4.0 </summary>
+
+ `CACHE_ENCRYPTION_KEY` doesn't exist, caches are always stored as plain JSON
+
+</details>
 
 <br>
 
@@ -44,7 +72,7 @@ Returns the existing JSON for that `cache_id`, or creates a new cache with `defa
 ```ts
 CacheManager.readCache<T>(cache_id: string): Promise<T | false>
 ```
-Reads the existing JSON file for the given `cache_id` and returns its parsed content (cast), or `false` if the file is missing or invalid.  
+Reads the existing JSON file for the given `cache_id` and returns its parsed content (cast), or `false` if the file is missing, invalid or can't be decrypted.  
 
 ```ts
 CacheManager.writeCache(cache_id: string, data: any): Promise<boolean>

@@ -6,7 +6,7 @@ Some parts of the wiki have been AI Generated based on the code and manually rev
 
 This wiki provide :
 - Simple FileManager
-- Simple CacheManager
+- Simple CacheManager, with optional encryption at rest
 - Simple Log system
 - Simple Time system
 - Simple Mutex

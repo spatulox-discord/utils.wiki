@@ -47,6 +47,7 @@ Saves `data` as a JSON file:
 - Creates the target directory recursively with `fs.mkdir(..., { recursive: true })`.  
 - Appends `.json` to the filename if not present.  
 - Serializes `data` with `JSON.stringify(..., null, 2)` for human‑readable output.  
+- Writes to a temporary file, then renames it, so a crash never leaves a half‑written JSON file (version >= 0.3.0).  
 - Returns `true` on success, `false` on failure.  
 
 <br>
